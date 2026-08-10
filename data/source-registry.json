@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "unknownEndHours": 24,
+    "plannedStandardHours": 168,
+    "plannedEscalationDays": 7,
+    "plannedEscalationHours": 24,
+    "note": "Source checks detect evidence changes; they never publish road-status claims automatically."
+  },
+  "sources": [
+    {
+      "id": "wcg-storm",
+      "name": "Western Cape Government storm road updates",
+      "url": "https://www.westerncape.gov.za/infrastructure/article/western-cape-road-closures-due-storm",
+      "mode": "content-hash",
+      "format": "html",
+      "hashVersion": 2,
+      "cadenceHours": 24,
+      "baselineFile": "data/evidence/wcg-2026-07-30/source-page.html",
+      "linkedAssetPattern": "staprodmtpdxpzan.blob.core.windows.net/dxp/",
+      "linkedAssetLimit": 10,
+      "baselineAssets": [
+        "data/evidence/wcg-2026-07-30/summary.jpg",
+        "data/evidence/wcg-2026-07-30/overberg.jpg",
+        "data/evidence/wcg-2026-07-30/west-coast.jpg",
+        "data/evidence/wcg-2026-07-30/central-karoo.jpg",
+        "data/evidence/wcg-2026-07-30/cape-winelands-1.jpg",
+        "data/evidence/wcg-2026-07-30/cape-winelands-2.jpg",
+        "data/evidence/wcg-2026-07-30/garden-route-1.jpg",
+        "data/evidence/wcg-2026-07-30/garden-route-2.jpg",
+        "data/evidence/wcg-2026-07-30/garden-route-3.jpg",
+        "data/evidence/wcg-2026-07-30/garden-route-4.jpg"
+      ],
+      "reviewMethod": "Rendered HTML and every linked status image require human comparison."
+    },
+    {
+      "id": "wcg-n9-roadworks",
+      "name": "Western Cape Government N9 roadworks notice",
+      "url": "https://www.westerncape.gov.za/article/roadworks-n9-5km-between-george-and-oudtshoorn",
+      "mode": "content-hash",
+      "format": "html",
+      "hashVersion": 1,
+      "cadenceHours": 168,
+      "baselineFile": "data/evidence/supplements-2026-08-09/wcg-n9-roadworks.html",
+      "reviewMethod": "Compare dates, stop/go controls and affected segment against the rendered notice."
+    },
+    {
+      "id": "myciti",
+      "name": "MyCiTi planned service disruptions",
+      "url": "https://www.myciti.org.za/en/timetables/planned-service-disruptions/",
+      "mode": "content-hash",
+      "format": "html",
+      "hashVersion": 1,
+      "cadenceHours": 24,
+      "baselineFile": "data/evidence/supplements-2026-08-09/myciti-planned-disruptions.html",
+      "reviewMethod": "Compare affected routes, stops, dates and explicit alternatives; do not convert transit disruption into a road-closure claim."
+    },
+    {
+      "id": "i-traffic",
+      "name": "i-TRAFFIC Western Cape",
+      "url": "https://www.i-traffic.co.za/map",
+      "mode": "availability-only",
+      "format": "html",
+      "cadenceHours": 24,
+      "reviewMethod": "Operational map requires visual review; availability is not evidence of a road status."
+    },
+    {
+      "id": "sanral",
+      "name": "SANRAL",
+      "url": "https://www.nra.co.za/",
+      "mode": "availability-only",
+      "format": "html",
+      "cadenceHours": 168,
+      "reviewMethod": "Discovery source only; attach and review a specific canonical notice before publication."
+    },
+    {
+      "id": "cape-town",
+      "name": "City of Cape Town",
+      "url": "https://www.capetown.gov.za/",
+      "mode": "availability-only",
+      "format": "html",
+      "cadenceHours": 168,
+      "reviewMethod": "Discovery source only; individual HTML/PDF notices require their own canonical URL and rendered review."
+    }
+  ]
+}

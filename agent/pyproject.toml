@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "is-the-road-open-agent"
+version = "0.1.0"
+description = "Human-gated Google ADK evidence workflow for Is The Road Open? Western Cape"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.141.1",
+  "google-adk==2.6.3",
+  "uvicorn==0.52.1",
+]
+
+[project.optional-dependencies]
+test = [
+  "httpx==0.28.1",
+  "pytest==9.0.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["road_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

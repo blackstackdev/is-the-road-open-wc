@@ -1,0 +1,14 @@
+.git
+.idea
+.vscode
+node_modules
+dist
+*.log
+.venv*
+__pycache__
+*.egg-info
+.pytest_cache
+agent/tests
+data/agent-demo
+data/agent-runs
+public/data/agent-demo-*.json

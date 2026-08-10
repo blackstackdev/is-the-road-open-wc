@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.venv
+.venv-*
+__pycache__/
+.pytest_cache/
+*.py[cod]
+agent/*.egg-info/
+data/agent-demo/
+data/agent-runs/
+public/data/agent-demo-*.json
+
+# Local retained source evidence is intentionally excluded from the public repo.
+# Public reviewed records retain canonical source URLs and published provenance.
+data/evidence/
+data/source-monitor/snapshots/
+data/source-snapshots/
+
+# Credentials and local runtime configuration must never be committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

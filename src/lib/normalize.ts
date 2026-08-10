@@ -1,0 +1,10 @@
+import type { Confidence, Lifecycle, RoadStatus } from '../types'
+
+const statuses: RoadStatus[] = ['Open', 'Partial', 'Closed', 'Planned']
+const confidence: Confidence[] = ['Confirmed', 'Reviewed', 'Unreviewed']
+const lifecycles: Lifecycle[] = ['live', 'planned', 'historical', 'demo']
+export interface RawNotice { road?: unknown; segment?: unknown; status?: unknown; start?: unknown; end?: unknown; sourceUrl?: unknown; confidence?: unknown; lifecycle?: unknown }
+export const validateRawNotice = (raw: RawNotice) => { const errors: string[] = []; if (typeof raw.road !== 'string' || !raw.road.trim()) errors.push('road is required'); if (typeof raw.segment !== 'string' || !raw.segment.trim()) errors.push('affected segment or area is required'); if (!statuses.includes(raw.status as RoadStatus)) errors.push('status must be Open, Partial, Closed or Planned'); if (typeof raw.start !== 'string' || Number.isNaN(Date.parse(raw.start))) errors.push('start must be an ISO date'); if (raw.end != null && (typeof raw.end !== 'string' || Number.isNaN(Date.parse(raw.end)))) errors.push('end must be null or an ISO date'); if (typeof raw.sourceUrl !== 'string' || !/^https?:\/\//.test(raw.sourceUrl)) errors.push('canonical source URL must use http or https'); if (!confidence.includes(raw.confidence as Confidence)) errors.push('confidence is invalid'); if (!lifecycles.includes(raw.lifecycle as Lifecycle)) errors.push('lifecycle is invalid'); return errors }
+export const detectStatus = (text: string): RoadStatus | null => { const value = text.toLowerCase(); if (/reopen|open to traffic/.test(value)) return 'Open'; if (/partial|lane closure|stop.go|single lane/.test(value)) return 'Partial'; if (/planned|scheduled/.test(value)) return 'Planned'; if (/closed|closure/.test(value)) return 'Closed'; return null }
+export const extractRoute = (text: string) => text.toUpperCase().match(/\b(?:N|R|M)\d{1,3}\b/)?.[0] ?? ''
+export const normalizeTextExtraction = (text: string) => ({ route: extractRoute(text), status: detectStatus(text) ?? undefined, confidence: 'Unreviewed' as const, lifecycle: 'demo' as const, demo: true })

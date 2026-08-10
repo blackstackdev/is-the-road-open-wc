@@ -1,0 +1,16 @@
+flowchart LR
+  Trigger["Manual trigger or future Cloud Scheduler"] --> CloudRun["Cloud Run service\nFastAPI + React"]
+  CloudRun --> Monitor["Existing six-source monitor\nNode.js"]
+  Monitor --> Sources["Configured public sources"]
+  Sources --> Evidence["Retained snapshots +\nSHA-256 provenance"]
+  Evidence --> Compare["Change comparison"]
+  Compare --> Queue["Filesystem review queue\nunpublished"]
+  Queue --> ADK["Google ADK extractor\nGemini 3.5 Flash"]
+  ADK --> Gates["Deterministic gates\npath, hash, quote, schema, safety"]
+  Gates --> Queue
+  Queue --> Activity["Agent activity + review UI"]
+  Activity --> Human["Human rendered-source review"]
+  Human --> Publisher["Existing reviewed-data publisher"]
+  Publisher --> Public["Reviewed public dataset\nmap, list, widget"]
+  Guard["No publication tool\nGemini output is untrusted"] -. constrains .-> ADK
+  Guard -. constrains .-> Gates

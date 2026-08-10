@@ -1,0 +1,51 @@
+{
+  "name": "is-the-road-open-wc",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "postbuild": "node scripts/generate-seo.mjs",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "lint": "eslint .",
+    "ingest": "node scripts/ingest.mjs",
+    "sources:check": "node scripts/check-sources.mjs",
+    "sources:check:offline": "node scripts/check-sources.mjs --offline",
+    "sources:acknowledge": "node scripts/acknowledge-source.mjs",
+    "data:publish-reviewed": "node scripts/publish-reviewed.mjs",
+    "operations:validate": "node scripts/validate-operations.mjs",
+    "data:validate": "node scripts/validate-data.mjs && node scripts/validate-operations.mjs",
+    "agent:demo": "python agent/run.py --workspace . demo",
+    "agent:test": "python -m pytest agent/tests",
+    "agent:serve": "python -m uvicorn road_agent.api:app --app-dir agent --host 0.0.0.0 --port 8080"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.3",
+    "@types/leaflet": "^1.9.22",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "eslint": "^10.8.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "jsdom": "^29.1.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.66.0",
+    "vite": "^8.2.0",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.30.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.18.2"
+  }
+}
