@@ -48,7 +48,7 @@ For public-information agents, the most valuable autonomy is not removing the hu
 
 ## What is next
 
-The live Gemini Developer API proof, local Chrome QA and public Cloud Run deployment are complete. The remaining submission work is a clean public-repository decision, an under-four-minute public demo video and the final Devpost form. Operational multi-instance monitoring still needs a durable queue/evidence adapter; the public hackathon service deliberately remains a credentialless synthetic proof until that design and any managed Gemini secret are separately approved.
+The live Gemini Developer API proof, local Chrome QA, public Cloud Run deployment and sanitized public repository are complete. The remaining submission work is an under-four-minute public demo video and the final Devpost form. Operational multi-instance monitoring still needs a durable queue/evidence adapter; the public hackathon service deliberately remains a credentialless synthetic proof until that design and any managed Gemini secret are separately approved.
 
 ## Data sources
 
@@ -57,6 +57,6 @@ Western Cape Government Infrastructure notices, MyCiTi planned disruptions, i-TR
 ## Required links
 
 - Hosted Cloud Run project: `https://is-the-road-open-wc-nybxuveukq-bq.a.run.app`
-- Code repository: local only; access/publication approval-gated.
+- Code repository: `https://github.com/blackstackdev/is-the-road-open-wc`
 - Public demonstration video: draft script only; upload approval-gated.
 - Architecture image: rendered locally at `C:\Users\deens\Documents\Codex\2026-08-10\is-the-road-open-agentic-hackathon\outputs\architecture.svg`; public upload pending.
