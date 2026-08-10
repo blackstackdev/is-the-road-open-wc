@@ -2,7 +2,7 @@
 
 Local-first v0.2.0 of a source-linked Western Cape road-notice index and human-governed evidence agent. The working map/list product now includes a Google ADK + Gemini 3.5 Flash candidate-extraction workflow, a deterministic no-key demo, visible action logs, Cloud Run packaging and the original reviewed-only publication gate.
 
-Public Cloud Run proof: [is-the-road-open-wc-nybxuveukq-bq.a.run.app](https://is-the-road-open-wc-nybxuveukq-bq.a.run.app/agent). The deployed service uses credentialless deterministic mode; the repository documents and tests the separately gated Google ADK / Gemini path.
+Public Cloud Run proof: [is-the-road-open-wc-nybxuveukq-bq.a.run.app](https://is-the-road-open-wc-nybxuveukq-bq.a.run.app/agent). The deployed service runs Google ADK with Gemini 3.5 Flash on Vertex AI using its Cloud Run service identity; deterministic mock mode remains available for credentialless tests.
 
 ## Safety and data status
 
@@ -42,7 +42,7 @@ npm run build
 .\.venv-agent\Scripts\python.exe -m uvicorn road_agent.api:app --app-dir agent --host 0.0.0.0 --port 8080
 ```
 
-Open `http://localhost:8080/agent`. Live Gemini mode is disabled unless `GOOGLE_API_KEY` is configured securely in the runtime environment and `ROAD_AGENT_MODE=gemini`; never commit or paste the key into project files. One bounded free-tier Developer API proof passed on 10 August 2026 against synthetic evidence; the runtime key was cleared and was not retained.
+Open `http://localhost:8080/agent`. Live Gemini mode requires `ROAD_AGENT_MODE=gemini` plus either a securely configured Developer API `GOOGLE_API_KEY` or Vertex AI application-default credentials with `GOOGLE_GENAI_USE_ENTERPRISE=true`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`; never commit or paste a key into project files. One bounded Developer API proof and one public Vertex AI proof passed on 10 August 2026 against synthetic evidence. Cloud Run does not mount the API-key secret.
 
 Production checks:
 
@@ -145,7 +145,7 @@ $env:SITE_URL='https://approved.example'
 npm run build
 ```
 
-The Vite output can be hosted on any static host that supports SPA fallback to `index.html` (for example Netlify, Cloudflare Pages, Vercel static output or an Nginx server). For stronger crawler guarantees at national scale, add build-time prerendering or migrate public pages to an SSR/static-generation framework. No deployment has been performed.
+The Vite output can be hosted on any static host that supports SPA fallback to `index.html` (for example Netlify, Cloudflare Pages, Vercel static output or an Nginx server). For stronger crawler guarantees at national scale, add build-time prerendering or migrate public pages to an SSR/static-generation framework. The combined frontend/API image is publicly deployed to Cloud Run for the hackathon proof.
 
 ## Testing
 
@@ -180,4 +180,4 @@ The visual system was derived from four generated production concepts before imp
 
 ## Commercial and publishing boundary
 
-No ads, affiliates, sponsorships, premium alerts, account integrations, deployment, domain purchase, publishing or paid services are connected in this release.
+No ads, affiliates, sponsorships, premium alerts, domain purchase or automated publication is connected. The approved public GitHub repository and Google Cloud Run hackathon deployment are live under a US$5 monthly budget alert.

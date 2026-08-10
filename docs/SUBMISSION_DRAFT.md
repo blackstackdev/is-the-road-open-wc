@@ -39,7 +39,7 @@ Cloud Run filesystems are ephemeral. The bounded demo keeps state inside one loc
 - Seven visible agent steps end in a real unpublished queue mutation.
 - The public reviewed dataset is hashed before and after every run.
 - Mock/no-key, validation-failure and path-traversal behavior are deterministic and tested.
-- A bounded free-tier live proof used Google ADK and Gemini 3.5 Flash to create one structured candidate from synthetic evidence in about six seconds; all seven steps completed and the reviewed dataset hash stayed unchanged.
+- A bounded local Developer API proof and a public Vertex AI Cloud Run proof used Google ADK and Gemini 3.5 Flash to create one structured candidate from synthetic evidence; all seven steps completed and the reviewed dataset hash stayed unchanged.
 - Existing source monitoring, evidence retention and reviewed-only publishing were preserved.
 
 ## What we learned
@@ -48,7 +48,7 @@ For public-information agents, the most valuable autonomy is not removing the hu
 
 ## What is next
 
-The live Gemini Developer API proof, local Chrome QA, public Cloud Run deployment and sanitized public repository are complete. The remaining submission work is an under-four-minute public demo video and the final Devpost form. Operational multi-instance monitoring still needs a durable queue/evidence adapter; the public hackathon service deliberately remains a credentialless synthetic proof until that design and any managed Gemini secret are separately approved.
+The live Gemini proofs, Chrome QA, public Cloud Run deployment and sanitized public repository are complete. The remaining submission work is an under-four-minute public demo video and the final Devpost form. Operational multi-instance monitoring still needs a durable queue/evidence adapter; the public hackathon service deliberately limits its browser-triggered proof to synthetic evidence and keeps all candidates unpublished.
 
 ## Data sources
 

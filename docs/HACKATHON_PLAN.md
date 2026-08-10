@@ -25,7 +25,7 @@ The product already supplied the map, six-source monitor, retained evidence, SHA
 
 1. **10–12 August — local guarded workflow:** ADK agent definition, mock mode, validators, queue adapter, API, activity UI and deterministic tests.
 2. **Completed 10 August — live model proof:** one bounded synthetic retained fixture passed through Google ADK and Gemini 3.5 Flash on the free Developer API tier. It produced one unpublished candidate in about six seconds, passed deterministic gates and left the reviewed dataset hash unchanged. The runtime key was cleared and not stored. A real queued-source run remains optional and must use an actual detected change rather than manufacture one.
-3. **Completed 10 August — approved Cloud Run proof:** linked Raiden's free-trial billing after explicit approval and deployed the public mock-mode proof in `africa-south1` at min scale zero with a two-instance ceiling. A dedicated `roles/run.builder` account built revision `is-the-road-open-wc-00001-w2k`; no Gemini key is stored in Cloud Run.
+3. **Completed 10 August — approved Cloud Run proof:** linked Raiden's free-trial billing after explicit approval and deployed the public proof in `africa-south1` at min scale zero with a two-instance ceiling. A dedicated `roles/run.builder` account built revision `is-the-road-open-wc-00004-nxq`; Vertex AI uses the runtime service identity with `roles/aiplatform.user`, and the API-key secret is not mounted.
 4. **10–27 August — submission package:** architecture render, Chrome desktop interaction proof and sanitized public repository are complete. Remaining work is an unedited under-four-minute demo and the final English Devpost form.
 5. **28–30 August — buffer:** clean public repository, rights/data-source review, fresh install rehearsal and submission checklist. Do not rely on deadline day.
 
@@ -39,7 +39,6 @@ The product already supplied the map, six-source monitor, retained evidence, SHA
 
 ## Approval-gated blockers
 
-- The first live Gemini proof is complete. Future live runs still require a runtime-only `GOOGLE_API_KEY`; no key is stored in the project.
-- Public Cloud Run proof is complete. A live-cloud Gemini demo still requires Raiden to configure the existing key through an approved managed secret flow; Codex must never receive or store it.
+- The local Developer API and public Vertex AI live proofs are complete. The public runtime uses service identity; no API key is mounted or stored in the project.
 - The sanitized public repository is live at `https://github.com/blackstackdev/is-the-road-open-wc`. Public video upload and final Devpost submission remain pending.
 - Before making evidence public, review the source terms and the repository contents for third-party data/media rights.

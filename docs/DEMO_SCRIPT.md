@@ -16,7 +16,7 @@ Open `/agent` and point to “Publication remains human-only.”
 
 ## 1:00–2:15 — unedited proof of action
 
-Show that the deterministic control is always available while **Run live Gemini demo** is enabled only by a securely keyed Gemini runtime. For the final Cloud Run recording, click **Run live Gemini demo** and keep the complete run visible:
+Show that the deterministic control is always available while **Run live Gemini demo** is enabled only by a configured Gemini runtime. The deployed proof uses Vertex AI service identity, so no API key appears in the browser. Click **Run live Gemini demo** and keep the complete run visible:
 
 1. monitor queue read;
 2. change comparison;
@@ -26,7 +26,7 @@ Show that the deterministic control is always available while **Run live Gemini 
 6. unpublished queue update;
 7. public-dataset hash guard.
 
-For the final competition recording, repeat with approved live Gemini mode on one bounded fixture or queued official change, and show Google ADK/Gemini in the run metadata.
+For the final competition recording, run the approved synthetic fixture once and show Google ADK/Gemini in the run metadata.
 
 ## 2:15–2:55 — inspect the result
 
