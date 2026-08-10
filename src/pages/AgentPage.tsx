@@ -32,7 +32,7 @@ export const AgentPage = () => {
 
   useEffect(() => {
     const controller = new AbortController()
-    const healthRequest = loadJson('/healthz', { signal: controller.signal }).catch(() => null)
+    const healthRequest = loadJson('/api/healthz', { signal: controller.signal }).catch(() => null)
     const latestRequest = loadJson('/api/agent/latest', { signal: controller.signal })
       .catch(() => loadJson('/data/agent-demo-run.json', { signal: controller.signal }))
     Promise.all([healthRequest, latestRequest])

@@ -30,7 +30,7 @@ describe('agent activity proof', () => {
     }
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input)
-      const data = url === '/healthz' ? { mode: 'gemini', geminiCredentialConfigured: true, liveDemoAvailable: true } : liveRun
+      const data = url === '/api/healthz' ? { mode: 'gemini', geminiCredentialConfigured: true, liveDemoAvailable: true } : liveRun
       return { ok: true, status: 200, headers: { get: () => 'application/json' }, json: async () => data }
     })
     vi.stubGlobal('fetch', fetchMock)
