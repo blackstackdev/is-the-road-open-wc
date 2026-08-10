@@ -46,6 +46,17 @@ def test_health_discloses_guardrails_without_credentials() -> None:
     assert public_response.json() == body
 
 
+def test_health_accepts_vertex_runtime_without_an_api_key(monkeypatch) -> None:
+    monkeypatch.setattr(api, "mode", "gemini")
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    monkeypatch.setenv("GOOGLE_GENAI_USE_ENTERPRISE", "true")
+    monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "test-project")
+    monkeypatch.setenv("GOOGLE_CLOUD_LOCATION", "global")
+    body = TestClient(app).get("/api/healthz").json()
+    assert body["geminiCredentialConfigured"] is True
+    assert body["liveDemoAvailable"] is True
+
+
 def test_demo_endpoint_shows_multi_step_action_and_unchanged_publication_guard() -> None:
     response = TestClient(app).post("/api/agent/demo")
     assert response.status_code == 200

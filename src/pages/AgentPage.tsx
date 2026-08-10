@@ -68,6 +68,10 @@ export const AgentPage = () => {
     try {
       const data = await loadJson('/api/agent/live-demo', { method: 'POST', headers: { 'Content-Type': 'application/json' } })
       if (!isAgentRun(data)) throw new Error('Agent service returned an incomplete run')
+      if (data.errors.length > 0 || data.candidateCount === 0 || !data.candidate?.candidate) {
+        setRun(data); setPhase('error'); setRunningMode(null); setMessage('Live Gemini stopped safely. No candidate was produced or published; inspect the failed step before retrying.')
+        return
+      }
       setRun(data); setPhase('ready'); setRunningMode(null); setMessage('Live Gemini run completed. The candidate remains unpublished and requires human review.')
     } catch {
       setPhase('error'); setRunningMode(null); setMessage('Live Gemini stopped safely. Confirm the server is in Gemini mode with a runtime-only key, then inspect its logs before retrying.')

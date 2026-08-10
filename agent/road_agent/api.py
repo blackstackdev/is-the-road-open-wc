@@ -35,10 +35,24 @@ latest_demo: dict[str, object] | None = None
 run_lock = asyncio.Lock()
 
 
+def _is_enabled(name: str) -> bool:
+    return os.getenv(name, "").lower() in {"1", "true", "yes"}
+
+
+def _gemini_runtime_configured() -> bool:
+    developer_api = bool(os.getenv("GOOGLE_API_KEY"))
+    vertex_ai = (
+        (_is_enabled("GOOGLE_GENAI_USE_ENTERPRISE") or _is_enabled("GOOGLE_GENAI_USE_VERTEXAI"))
+        and bool(os.getenv("GOOGLE_CLOUD_PROJECT"))
+        and bool(os.getenv("GOOGLE_CLOUD_LOCATION"))
+    )
+    return developer_api or vertex_ai
+
+
 @app.get("/healthz")
 @app.get("/api/healthz")
 def health() -> dict[str, object]:
-    gemini_configured = bool(os.getenv("GOOGLE_API_KEY"))
+    gemini_configured = _gemini_runtime_configured()
     return {
         "status": "ok",
         "service": "is-the-road-open-evidence-agent",
@@ -89,8 +103,8 @@ async def run_live_demo() -> dict[str, object]:
     global latest_demo
     if mode != "gemini":
         raise HTTPException(status_code=409, detail="Live Gemini demo is disabled in mock mode.")
-    if not os.getenv("GOOGLE_API_KEY"):
-        raise HTTPException(status_code=503, detail="Configure GOOGLE_API_KEY securely in the runtime environment before live Gemini testing.")
+    if not _gemini_runtime_configured():
+        raise HTTPException(status_code=503, detail="Configure a supported Gemini runtime securely before live testing.")
     async with run_lock:
         with tempfile.TemporaryDirectory(prefix="road-agent-live-demo-") as temporary:
             demo_workspace = Path(temporary)
@@ -106,8 +120,8 @@ async def run_live_demo() -> dict[str, object]:
 async def run_live(request: RunRequest) -> dict[str, object]:
     if mode != "gemini":
         raise HTTPException(status_code=409, detail="Live source processing is disabled in mock mode. Use /api/agent/demo.")
-    if not os.getenv("GOOGLE_API_KEY"):
-        raise HTTPException(status_code=503, detail="Configure GOOGLE_API_KEY securely in the runtime environment before live Gemini testing.")
+    if not _gemini_runtime_configured():
+        raise HTTPException(status_code=503, detail="Configure a supported Gemini runtime securely before live testing.")
     async with run_lock:
         if request.run_monitor:
             await asyncio.to_thread(run_source_monitor, workspace)

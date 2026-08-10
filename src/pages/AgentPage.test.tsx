@@ -42,4 +42,23 @@ describe('agent activity proof', () => {
     await screen.findByText('Live Gemini run completed. The candidate remains unpublished and requires human review.')
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/agent/live-demo', expect.objectContaining({ method: 'POST' })))
   })
+
+  it('reports a model failure as safely stopped when no candidate was produced', async () => {
+    const failedRun = {
+      runId: 'agent-live-failed', mode: 'gemini-adk', provider: 'google-adk', model: 'gemini-3.5-flash', startedAt: '2026-08-10T11:56:01Z', completedAt: '2026-08-10T11:56:02Z', candidateCount: 0, blockedCount: 1,
+      steps: [{ name: 'extract', status: 'failed', detail: 'Gemini request was rejected.', at: '2026-08-10T11:56:02Z' }, { name: 'publication-guard', status: 'completed', detail: 'Reviewed public dataset SHA-256 is unchanged.', at: '2026-08-10T11:56:02Z' }],
+      safety: { autoPublishEnabled: false, humanReviewRequired: true }, publicationGuard: { beforeSha256: 'a'.repeat(64), afterSha256: 'a'.repeat(64), unchanged: true },
+      errors: ['Gemini request was rejected.'],
+    }
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const data = String(input) === '/api/healthz' ? { mode: 'gemini', geminiCredentialConfigured: true, liveDemoAvailable: true } : failedRun
+      return { ok: true, status: 200, headers: { get: () => 'application/json' }, json: async () => data }
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    render(<AgentPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Run live Gemini demo' }))
+    expect(await screen.findByText('Live Gemini stopped safely. No candidate was produced or published; inspect the failed step before retrying.')).toBeInTheDocument()
+    expect(screen.getByText('No candidate was produced in this run.')).toBeInTheDocument()
+    expect(screen.getByText('Dataset unchanged')).toBeInTheDocument()
+  })
 })
