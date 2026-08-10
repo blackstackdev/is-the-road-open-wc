@@ -64,6 +64,7 @@ npm run preview
 - `/route/:route` and `/area/:area` — route/location index surfaces.
 - `/sources` and `/methodology` — official-source registry, limits and review rules.
 - `/agent` — visible seven-step agent execution, queue action and publication-hash guard, with a deterministic no-key button and a separately runtime-gated live Gemini button.
+- `/api/healthz` — public runtime/guardrail status. The `/api` alias avoids hosting-edge interception of the conventional `/healthz` path.
 - `/embed` — documented iframe code and local widget preview.
 - `/widget` — compact, source-backlinked embeddable status list.
 - `/review` — local review queue, file import, normalized fields, validation and append-only provenance display.

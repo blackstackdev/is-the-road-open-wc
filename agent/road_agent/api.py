@@ -36,6 +36,7 @@ run_lock = asyncio.Lock()
 
 
 @app.get("/healthz")
+@app.get("/api/healthz")
 def health() -> dict[str, object]:
     gemini_configured = bool(os.getenv("GOOGLE_API_KEY"))
     return {

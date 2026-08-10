@@ -41,6 +41,10 @@ def test_health_discloses_guardrails_without_credentials() -> None:
     assert body["humanReviewRequired"] is True
     assert body["liveDemoAvailable"] is False
 
+    public_response = TestClient(app).get("/api/healthz")
+    assert public_response.status_code == 200
+    assert public_response.json() == body
+
 
 def test_demo_endpoint_shows_multi_step_action_and_unchanged_publication_guard() -> None:
     response = TestClient(app).post("/api/agent/demo")
